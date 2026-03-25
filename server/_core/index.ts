@@ -1,7 +1,9 @@
 import "dotenv/config";
 import express from "express";
 import { createServer } from "http";
+import { Server as SocketIOServer } from "socket.io";
 import net from "net";
+import { tqService } from "../tqService";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
@@ -30,6 +32,23 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+
+  // Socket.IO for real-time data push
+  const io = new SocketIOServer(server, {
+    cors: { origin: "*", methods: ["GET", "POST"] },
+    path: "/api/socket.io",
+  });
+
+  tqService.on("quotes", (data) => io.emit("quotes", data));
+  tqService.on("kline", (data) => io.emit("kline", data));
+  tqService.on("error", (msg) => io.emit("tq_error", { message: msg }));
+  tqService.on("disconnected", () => io.emit("tq_disconnected"));
+
+  io.on("connection", (socket) => {
+    console.log("[Socket.IO] Client connected:", socket.id);
+    socket.emit("tq_status", tqService.getStatus());
+    socket.on("disconnect", () => console.log("[Socket.IO] Client disconnected:", socket.id));
+  });
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));

@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1774427181313,
+      "tag": "0000_thankful_celestials",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1774427327156,
+      "tag": "0001_dashing_starbolt",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1774427366963,
+      "tag": "0002_cheerful_deadpool",
+      "breakpoints": true
+    }
+  ]
 }
