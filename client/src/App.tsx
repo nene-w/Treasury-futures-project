@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Dashboard from "./pages/Dashboard";
 import KlineChart from "./pages/KlineChart";
+import KlineChartLwc from "./pages/KlineChartLwc";
 import IndicatorEditor from "./pages/IndicatorEditor";
 import SignalRecords from "./pages/SignalRecords";
 import Settings from "./pages/Settings";
@@ -17,6 +18,7 @@ function Router() {
       <Switch>
         <Route path={"/"} component={Dashboard} />
         <Route path={"/kline"} component={KlineChart} />
+        <Route path={"/kline-lwc"} component={KlineChartLwc} />
         <Route path={"/indicators"} component={IndicatorEditor} />
         <Route path={"/signals"} component={SignalRecords} />
         <Route path={"/settings"} component={Settings} />

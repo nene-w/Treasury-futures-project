@@ -30,6 +30,7 @@ import { Button } from "./ui/button";
 const menuItems = [
   { icon: LayoutDashboard, label: "行情总览", path: "/" },
   { icon: LineChart, label: "K线图表", path: "/kline" },
+  { icon: Activity, label: "实时K线", path: "/kline-lwc" },
   { icon: Code2, label: "指标编辑", path: "/indicators" },
   { icon: Bell, label: "信号记录", path: "/signals" },
   { icon: Settings, label: "系统配置", path: "/settings" },
